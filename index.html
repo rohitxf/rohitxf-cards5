@@ -528,7 +528,7 @@ $("bPub").onclick=async()=>{const m=$("pubMsg");try{
  const api=`https://api.github.com/repos/${u}/${r}/contents/config.json`,H={Authorization:"Bearer "+t,Accept:"application/vnd.github+json"};
  const cur=await fetch(api+"?ref="+encodeURIComponent(b),{headers:H});let sha;if(cur.ok)sha=(await cur.json()).sha;else if(cur.status!==404)throw"GitHub error "+cur.status+" (token ya repo naam check karo)";
  const body={message:"Rohit FX update",content:btoa(unescape(encodeURIComponent(JSON.stringify(CFG)))),branch:b};if(sha)body.sha=sha;
- const res=await fetch(api,{method:"PUT",headers:H,body:JSON.stringify(body)});if(!res.ok)throw"Publish fail "+res.status+". Token me Contents: Read and write allow hai?";
+ const res=await fetch(api,{method:"PUT",headers:H,body:JSON.stringify(body)});if(!res.ok){let gm="";try{gm=(await res.json()).message||""}catch(x){}throw"Publish fail "+res.status+" | GitHub kehta hai: "+gm+" | repo: "+u+"/"+r+" branch: "+b}
  REMOTE=mk(JSON.parse(JSON.stringify(CFG)));ls.set("rfx5_draft","");m.textContent="Publish ho gaya! 1-10 minute me sabko dikhega."}
  catch(e){m.textContent=typeof e==="string"?e:"Network error. Internet check karo."}};
 $("bJson").onclick=()=>{$("jOut").value=JSON.stringify(CFG);$("jOut").classList.remove("hidden");$("jOut").select();copy($("jOut").value)};
